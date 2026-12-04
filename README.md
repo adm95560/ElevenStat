@@ -1,48 +1,50 @@
-# Projet MERISE Gestion d'un Championnat de Football
+# ⚽ ElevenStat – Base de données d'un championnat de football
 
-## Table des matières
+Conception et implémentation d'une **base de données relationnelle** pour gérer et analyser un championnat de football : équipes, joueurs, entraîneurs, matchs, performances individuelles et classements.
 
-1. [Contexte du projet](#contexte-du-projet)
-2. [Prompt final utilisé](#prompt-final-utilisé)
-3. [Règles de gestion](#règles-de-gestion)
-4. [Dictionnaire de données](#dictionnaire-de-données)
-5. [MCD Modèle Conceptuel de Données](#mcd--modèle-conceptuel-de-données)
-6. [MLD Modèle Logique de Données](#mld--modèle-logique-de-données)
-7. [Respect du sujet et conformité 3FN](#respect-du-sujet-et-conformité-3fn)
-8. [Scénarios d'usage](#scénarios-dusage)
+Projet réalisé à l'**EFREI Paris** (2026) en binôme avec Iliane Rechidi.
 
----
+![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat&logo=mysql&logoColor=white) ![MERISE](https://img.shields.io/badge/Mod%C3%A9lisation-MERISE-blue) ![Looping](https://img.shields.io/badge/Outil-Looping-yellow)
 
-## Contexte du projet
+## En bref
 
-L'organisation gère un **championnat de football**. Elle organise les équipes, les joueurs, les matchs, les entraîneurs, les performances et les résultats.
+- **Modélisation MERISE** complète : règles de gestion, dictionnaire de données, MCD, MLD
+- **7 tables** en 3ᵉ forme normale, avec clés étrangères et contraintes d'intégrité (`CHECK`, `UNIQUE`)
+- **Jeu de données** réaliste (championnats, clubs, joueurs, matchs)
+- **27 requêtes d'analyse** : tris, agrégations, jointures, sous-requêtes (statistiques par équipe, meilleurs buteurs, résultats…)
 
-L'objectif est de concevoir un **système d'information** complet en utilisant la méthode **MERISE**, comprenant :
-- un Modèle Conceptuel de Données (MCD),
-- un Modèle Logique de Données (MLD).
+## Structure du dépôt
 
----
+| Fichier | Contenu |
+|---|---|
+| `1_creation.sql` | Création des tables |
+| `2_contraintes.sql` | Contraintes d'intégrité |
+| `3_insertion.sql` | Insertion des données |
+| `4_interrogation.sql` | Requêtes d'analyse |
+| `Projet Base de données - ElevenStat.loo` | MCD source (Looping) |
+| `Screenshot - ElevenStat.png` | Capture du MCD |
 
-## Prompt final utilisé
+## Lancer le projet
 
-> Génère un Modèle Conceptuel de Données (MCD) en MERISE pour un système de gestion d'un championnat de football.
->
-> Le système doit gérer les entités suivantes :
-> - **Championnat** : identifiant, nom, saison
-> - **Équipe** : identifiant, nom, ville, stade, rattachée à un entraîneur principal
-> - **Joueur** : identifiant, nom, prénom, date de naissance, nationalité, poste, numéro de maillot, appartenant à une équipe à un instant donné
-> - **Entraîneur** : identifiant, nom, prénom, nationalité, rattaché à une équipe à un instant donné
-> - **Match** : identifiant, date, heure, lieu, opposant deux équipes (domicile/extérieur), score final, appartenant à une journée de championnat
-> - **Performance** : buts, passes décisives, cartons jaunes et rouges d'un joueur pour un match donné
->
-> Règles de gestion importantes :
-> - Un joueur appartient à une seule équipe à un instant donné, mais peut en changer au cours de sa carrière.
-> - Un entraîneur est rattaché à une seule équipe à un instant donné.
-> - Un match oppose exactement deux équipes.
-> - Les performances sont enregistrées par joueur et par match.
-> - Une équipe participe à un seul championnat par saison.
->
-> Représente le MCD avec les entités, leurs attributs, les associations et les cardinalités.
+Exécuter les scripts dans l'ordre sur MySQL :
+
+```bash
+mysql -u root -p -e "CREATE DATABASE elevenstat;"
+mysql -u root -p elevenstat < 1_creation.sql
+mysql -u root -p elevenstat < 2_contraintes.sql
+mysql -u root -p elevenstat < 3_insertion.sql
+mysql -u root -p elevenstat < 4_interrogation.sql
+```
+
+## Sommaire
+
+1. [Règles de gestion](#règles-de-gestion)
+2. [Dictionnaire de données](#dictionnaire-de-données)
+3. [MCD Modèle Conceptuel de Données](#mcd--modèle-conceptuel-de-données)
+4. [MLD Modèle Logique de Données](#mld--modèle-logique-de-données)
+5. [Respect du sujet et conformité 3FN](#respect-du-sujet-et-conformité-3fn)
+6. [Scénarios d'usage](#scénarios-dusage)
+7. [Démarche](#démarche--prompt-de-conception-utilisé)
 
 ---
 
@@ -141,9 +143,9 @@ L'objectif est de concevoir un **système d'information** complet en utilisant l
 
 ## MCD Modèle Conceptuel de Données
 
-> **Ajoutez ici l'image de votre MCD** exportée depuis votre logiciel de modélisation (Looping, JMerise, etc.), puis ajoutez le fichier source (`.loo`, `.jmr`, etc.) à la racine du dépôt.
+![MCD - Modèle Conceptuel de Données](./Screenshot%20-%20ElevenStat.png)
 
-![MCD - Modèle Conceptuel de Données](./mcd.png)
+*MCD réalisé avec Looping (fichier source : `Projet Base de données - ElevenStat.loo`).*
 
 ### Entités principales
 
@@ -353,4 +355,25 @@ La **troisième forme normale** (3FN) impose trois conditions cumulatives :
 
 ---
 
-*Projet réalisé dans le cadre d'un exercice de modélisation MERISE.*
+---
+
+## Démarche : prompt de conception utilisé
+
+> Génère un Modèle Conceptuel de Données (MCD) en MERISE pour un système de gestion d'un championnat de football.
+>
+> Le système doit gérer les entités suivantes :
+> - **Championnat** : identifiant, nom, saison
+> - **Équipe** : identifiant, nom, ville, stade, rattachée à un entraîneur principal
+> - **Joueur** : identifiant, nom, prénom, date de naissance, nationalité, poste, numéro de maillot, appartenant à une équipe à un instant donné
+> - **Entraîneur** : identifiant, nom, prénom, nationalité, rattaché à une équipe à un instant donné
+> - **Match** : identifiant, date, heure, lieu, opposant deux équipes (domicile/extérieur), score final, appartenant à une journée de championnat
+> - **Performance** : buts, passes décisives, cartons jaunes et rouges d'un joueur pour un match donné
+>
+> Règles de gestion importantes :
+> - Un joueur appartient à une seule équipe à un instant donné, mais peut en changer au cours de sa carrière.
+> - Un entraîneur est rattaché à une seule équipe à un instant donné.
+> - Un match oppose exactement deux équipes.
+> - Les performances sont enregistrées par joueur et par match.
+> - Une équipe participe à un seul championnat par saison.
+>
+> Représente le MCD avec les entités, leurs attributs, les associations et les cardinalités.
