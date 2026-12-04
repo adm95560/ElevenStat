@@ -110,21 +110,24 @@ ORDER BY moyenne_buts_encaisses DESC;
 
 
 -- Requête 11 : Nombre de matchs par championnat
+-- (le championnat d'un match est celui de l'équipe à domicile)
 SELECT
-    id_championnat,
+    pc.id_championnat,
     COUNT(*) AS nb_matchs,
-    SUM(score_domicile_match + score_exterieur_match) AS total_buts
-FROM match_
-GROUP BY id_championnat
+    SUM(m.score_domicile_match + m.score_exterieur_match) AS total_buts
+FROM match_ m
+JOIN PARTICIPER_CHAMPIONNAT pc ON pc.id_equipe = m.id_equipe_domicile
+GROUP BY pc.id_championnat
 ORDER BY nb_matchs DESC;
 
 
 -- Requête 12 : Championnats avec plus d'un match
 SELECT
-    id_championnat,
+    pc.id_championnat,
     COUNT(*) AS nb_matchs
-FROM match_
-GROUP BY id_championnat
+FROM match_ m
+JOIN PARTICIPER_CHAMPIONNAT pc ON pc.id_equipe = m.id_equipe_domicile
+GROUP BY pc.id_championnat
 HAVING COUNT(*) > 1
 ORDER BY nb_matchs DESC;
 
@@ -153,10 +156,11 @@ SELECT
     m.score_domicile_match AS score_dom,
     m.score_exterieur_match AS score_ext,
     ext.nom_equipe AS equipe_exterieur,
-    m.id_championnat
+    pc.id_championnat
 FROM match_ m
 JOIN Equipe dom ON m.id_equipe_domicile = dom.id_equipe
 JOIN Equipe ext ON m.id_equipe_exterieur = ext.id_equipe
+LEFT JOIN PARTICIPER_CHAMPIONNAT pc ON pc.id_equipe = m.id_equipe_domicile
 ORDER BY m.date_match ASC;
 
 
